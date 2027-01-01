@@ -1,0 +1,594 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/* Light theme color palette & font variables (default) */
+:root {
+  color-scheme: light;
+
+  --bg-main: #FBF3EC;
+  --bg-soft: #F0D3CC;
+  --bg-card: #FFF8F2;
+
+  --text-main: #3B0F1A;
+  --text-muted: #6B3A45;
+  --accent: #B3263F;
+  --on-accent: #FFFFFF;
+
+  --border: #D9A9AB;
+  --photo-border: #F4C3C6;
+  --frame-bg: linear-gradient(135deg, #F6B9BF, #F8DCC8);
+
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --body-size: clamp(15.5px, 1.1vw, 17.5px);
+  --title-size: clamp(36px, 4.6vw, 66px);
+}
+
+/* Dark theme color overrides — applied when <html data-theme="dark"> is active */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-main: #170A0E;
+  --bg-soft: #26121A;
+  --bg-card: #2B141C;
+
+  --text-main: #F7E6E1;
+  --text-muted: #D3AAB0;
+  --accent: #FF7389;
+  --on-accent: #1A0910;
+
+  --border: #5A2A38;
+  --photo-border: #5A2230;
+  --frame-bg: linear-gradient(135deg, #7A2A3E, #4A1A2A);
+}
+
+/* Base document defaults, smooth theme transition, and keyboard focus styling */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: var(--body-size);
+    line-height: 1.65;
+    margin: 0;
+    overflow-x: clip;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-theme="dark"] body {
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Reusable component styles — keeps Tailwind utilities out of TSX for cleaner markup */
+@layer components {
+  .page-shell {
+    @apply min-h-screen flex flex-col;
+  }
+
+  .page-main {
+    @apply flex-1;
+  }
+
+  .container-main {
+    @apply max-w-6xl mx-auto px-5 sm:px-8;
+  }
+
+  /* Icon sizes by role */
+  .theme-icon,
+  .github-icon {
+    @apply w-3.5 h-3.5;
+  }
+
+  .btn-icon {
+    @apply w-4 h-4;
+  }
+
+  .menu-icon {
+    @apply w-5 h-5;
+  }
+
+  .hero-status-label {
+    @apply inline-flex items-center gap-2 text-xs uppercase font-semibold tracking-[0.11em] mb-5;
+    color: var(--accent);
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs uppercase font-semibold tracking-[0.11em] mb-3;
+    color: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-size: var(--title-size);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.018em;
+    color: var(--text-main);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0;
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .github-pill {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-transparent text-xs lowercase transition-colors;
+    color: var(--text-muted);
+  }
+
+  .github-pill:hover {
+    color: var(--accent);
+  }
+
+  /* Navbar */
+  .nav-header {
+    @apply sticky top-0 z-40 w-full transition-colors duration-200;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid transparent;
+  }
+
+  .nav-header.is-scrolled {
+    background-color: color-mix(in srgb, var(--bg-main) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom-color: var(--border);
+  }
+
+  .nav-inner {
+    @apply max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8;
+  }
+
+  .nav-logo {
+    @apply italic text-2xl font-medium tracking-tight whitespace-nowrap shrink-0 transition-colors;
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--text-main);
+  }
+
+  .nav-logo:hover {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    @apply hidden md:flex items-center gap-7 text-sm;
+    color: var(--text-muted);
+  }
+
+  .nav-link {
+    @apply py-1 transition-colors;
+    position: relative;
+  }
+
+  .nav-link:hover {
+    color: var(--text-main);
+  }
+
+  .nav-link.is-active {
+    @apply font-medium;
+    color: var(--accent);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .nav-controls {
+    @apply flex items-center gap-2 shrink-0;
+  }
+
+  .theme-switch {
+    @apply inline-flex items-center p-1 rounded-full;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+  }
+
+  .theme-btn {
+    @apply inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-[11px] font-semibold uppercase tracking-[0.1em] transition-all cursor-pointer;
+    color: var(--text-muted);
+  }
+
+  .theme-btn.is-active {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .mobile-menu-btn {
+    @apply md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full cursor-pointer transition-colors;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+  }
+
+  .mobile-menu-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .mobile-drawer {
+    @apply md:hidden px-5 py-4 flex flex-col gap-1;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-main);
+  }
+
+  .mobile-link {
+    @apply py-2.5 px-3 rounded-lg text-base transition-colors;
+    color: var(--text-main);
+  }
+
+  .mobile-link:hover {
+    background-color: var(--bg-card);
+  }
+
+  .mobile-link.is-active {
+    @apply font-medium;
+    background-color: var(--bg-soft);
+    color: var(--accent);
+  }
+
+  /* Hero section */
+  .hero-section {
+    @apply relative overflow-hidden py-14 sm:py-20 lg:py-24;
+    background-color: var(--bg-main);
+  }
+
+  .hero-grid {
+    @apply grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center;
+  }
+
+  .hero-content {
+    @apply lg:col-span-7 flex flex-col items-start;
+  }
+
+  .hero-heading {
+    @apply w-full flex flex-col gap-1;
+  }
+
+  .hero-greeting {
+    @apply uppercase font-normal tracking-[0.06em];
+    font-family: var(--font-sans);
+    font-size: clamp(18px, 2.5vw, 30px);
+    line-height: 1.2;
+    color: var(--text-muted);
+  }
+
+  .hero-role {
+    @apply italic font-normal min-h-[1.15em] flex items-baseline flex-wrap;
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-size: clamp(48px, 7.2vw, 104px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .hero-copy {
+    @apply mt-6 space-y-3.5 max-w-xl;
+  }
+
+  .hero-bio {
+    @apply text-lg sm:text-[19px] leading-relaxed;
+    color: var(--text-main);
+  }
+
+  .hero-intro {
+    @apply text-base leading-relaxed;
+    color: var(--text-muted);
+  }
+
+  .hero-status {
+    @apply text-base leading-relaxed font-medium;
+    color: var(--accent);
+  }
+
+  .hero-actions {
+    @apply mt-9 flex flex-wrap items-center gap-4;
+  }
+
+  .hero-meta {
+    @apply mt-10 pt-6 w-full max-w-xl flex flex-wrap items-center gap-x-4 gap-y-2 text-xs;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .meta-divider {
+    color: var(--border);
+  }
+
+  .hero-visual {
+    @apply lg:col-span-5 flex justify-center lg:justify-end;
+  }
+
+  .portrait-wrap {
+    @apply relative w-full max-w-[380px] sm:max-w-[410px];
+  }
+
+  .photo-frame {
+    @apply relative p-3 sm:p-4 rounded-t-[200px] rounded-b-[24px];
+    border: 1px solid var(--border);
+    background: var(--frame-bg);
+  }
+
+  .photo-arch {
+    @apply overflow-hidden rounded-t-[188px] rounded-b-[14px] aspect-[3/4];
+    border: 1px solid var(--photo-border);
+    background-color: var(--bg-soft);
+  }
+
+  .portrait-img {
+    @apply w-full h-full object-cover object-top;
+  }
+
+  .portrait-fallback {
+    @apply w-full h-full flex flex-col items-center justify-center p-8 text-center;
+  }
+
+  .fallback-rose {
+    @apply mb-3;
+  }
+
+  .fallback-name {
+    @apply italic text-2xl;
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--text-main);
+  }
+
+  .fallback-title {
+    @apply italic text-lg;
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--text-main);
+  }
+
+  .portrait-caption {
+    @apply pt-3 px-2 flex items-center justify-start;
+  }
+
+  .rose-top {
+    @apply absolute top-2 -left-6 z-20 drop-shadow-md pointer-events-none;
+    animation: float-spin-ccw 28s linear infinite;
+  }
+
+  .rose-bottom {
+    @apply absolute -bottom-9 -right-5 sm:-right-9 z-20 drop-shadow-md pointer-events-none;
+    animation: spin-cw 36s linear infinite;
+  }
+
+  /* About section */
+  .about-section {
+    @apply py-20 sm:py-28;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-soft);
+  }
+
+  .about-header {
+    @apply mb-12 sm:mb-16;
+  }
+
+  .about-grid {
+    @apply grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start;
+  }
+
+  .about-content {
+    @apply lg:col-span-7 space-y-6;
+  }
+
+  .about-paragraphs {
+    @apply space-y-5 max-w-[64ch];
+  }
+
+  .about-lead {
+    @apply text-lg sm:text-[19px] leading-relaxed;
+    color: var(--text-main);
+  }
+
+  .about-text {
+    @apply text-base leading-relaxed;
+    color: var(--text-muted);
+  }
+
+  .about-quote {
+    @apply pt-4 pb-2 italic text-lg sm:text-xl lg:text-[21px] xl:text-[22px] lg:whitespace-nowrap leading-snug;
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--accent);
+  }
+
+  .details-list {
+    @apply pt-4;
+    border-top: 1px solid var(--border);
+  }
+
+  .detail-row {
+    @apply py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .detail-label {
+    @apply sm:col-span-4 uppercase text-xs font-semibold tracking-[0.11em];
+    color: var(--text-muted);
+  }
+
+  .detail-value {
+    @apply sm:col-span-8 text-sm sm:text-base;
+    color: var(--text-main);
+  }
+
+  .about-visual {
+    @apply lg:col-span-5;
+  }
+
+  .status-card {
+    @apply p-3 sm:p-4 rounded-2xl;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+  }
+
+  .status-photo-frame {
+    @apply overflow-hidden rounded-xl aspect-[4/3];
+    background-color: var(--bg-main);
+  }
+
+  .status-photo {
+    @apply w-full h-full object-cover;
+  }
+
+  .status-fallback {
+    @apply w-full h-full flex flex-col items-center justify-center p-6 text-center;
+  }
+
+  .status-footer {
+    @apply mt-4 px-1 flex items-center justify-between gap-4;
+  }
+
+  .status-title {
+    @apply italic text-base;
+    font-family: var(--font-serif);
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    color: var(--text-main);
+  }
+
+  .status-caption {
+    @apply text-xs mt-0.5;
+    color: var(--text-muted);
+  }
+
+  .status-rose {
+    @apply shrink-0;
+  }
+
+  /* Rose helper */
+  .rose-wrap {
+    @apply inline-block select-none;
+  }
+
+  .rose-light {
+    @apply w-full h-full object-contain block dark:hidden;
+  }
+
+  .rose-dark {
+    @apply w-full h-full object-contain hidden dark:block;
+  }
+}
+
+/* Keyframe animations for the hero corner roses and blinking typewriter cursor */
+@keyframes spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-spin-ccw {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-180deg) scale(1.05);
+  }
+  100% {
+    transform: translateY(0px) rotate(-360deg) scale(1);
+  }
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.78em;
+  background-color: var(--accent);
+  margin-left: 6px;
+  vertical-align: baseline;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Disables animations for visitors who prefer reduced motion in OS settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rose-top,
+  .rose-bottom,
+  .typing-cursor {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

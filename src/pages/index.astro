@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import App from '../App';
+---
+
+{/* Renders the full page as static HTML first, then loads React interactivity */}
+<Layout>
+  <App client:load />
+</Layout>
