@@ -23,8 +23,9 @@ build
 .env.*
 !.env.example
 
-# TypeScript & Vite Caches
+# TypeScript, Astro & Vite Caches
 *.tsbuildinfo
+.astro
 .vite
 .eslintcache
 

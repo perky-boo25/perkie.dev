@@ -1,46 +1,47 @@
 import { useEffect, useState } from 'react';
 
-export type ThemeMode = 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
+// Key used to store the visitor's theme choice in browser localStorage
 const STORAGE_KEY = 'ps-theme';
 
-function readStoredTheme(): ThemeMode {
+// Reads the saved theme from localStorage on page load (defaults to light mode)
+function loadTheme(): Theme {
   if (typeof window === 'undefined') return 'light';
+
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw === 'light' || raw === 'dark') {
-      return raw;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') {
+      return saved;
     }
   } catch {
-    // Fallback to 'light' if storage is blocked
+    // Ignore errors if browser privacy settings block localStorage
   }
+
   return 'light';
 }
 
-// Manages Light / Dark theme state and syncs it to <html> and localStorage
+// Custom hook that manages Light/Dark mode and syncs it with <html> and localStorage
 export function useTheme() {
-  const [theme, setTheme] = useState<ThemeMode>(readStoredTheme);
+  const [theme, setTheme] = useState<Theme>(loadTheme);
 
-  // Sync active theme attribute to <html> and save user preference
+  // Whenever theme changes, update the <html> attributes so CSS variables switch immediately
   useEffect(() => {
-    const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
-    root.classList.toggle('dark', theme === 'dark');
+    const page = document.documentElement;
+    page.setAttribute('data-theme', theme);
+    page.classList.toggle('dark', theme === 'dark');
+
     try {
-      window.localStorage.setItem(STORAGE_KEY, theme);
+      localStorage.setItem(STORAGE_KEY, theme);
     } catch {
-      // Ignore storage errors
+      // Ignore storage errors in private browsing mode
     }
   }, [theme]);
 
-  // Toggle directly between light and dark
+  // Helper to flip directly between light and dark mode
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((current) => (current === 'light' ? 'dark' : 'light'));
   };
 
-  return {
-    theme,
-    setTheme,
-    toggleTheme,
-  };
+  return { theme, setTheme, toggleTheme };
 }
