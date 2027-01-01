@@ -29,10 +29,10 @@ Think of this space as my little digital garden -  a collection of projects I've
 
 ---
 
-\<p align="center">
-&#x20; \<i>Made with curiosity, a little chaos, and lots of trial and error.\</i>
-&#x20; \<br/>
-&#x20; \<sub>✧ growing one project at a time ✧\</sub>
-&#x20; \<br/>\<br/>
-&#x20; \<a href="[https://github.com/perky-boo25](https://github.com/perky-boo25)">@perky-boo25\</a>
-\</p>
+<p align="center">
+  <i>Made with curiosity, a little chaos, and lots of trial and error.</i>
+  <br/>
+  <sub>✧ growing one project at a time ✧</sub>
+  <br/><br/>
+  <a href="https://github.com/perky-boo25">@perky-boo25</a>
+</p>
